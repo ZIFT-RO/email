@@ -8,3 +8,4 @@ Nu modifica numele fișierelor: link-urile din e-mailurile trimise depind de ele
 - `img/pardoseala_periata.jpg` – randare pardoseală periată (realistă, Nano Banana 3)
 - `img/rampa.jpg` – randare rampă antiderapantă (realistă, Nano Banana 3)
 - `img/pardoseala_elicopterizata.jpg` – randare pardoseală elicopterizată (realistă, Nano Banana 3)
+- `img/hala_hero.jpg` – imagine mare de deschidere: hală goală cu pardoseală elicopterizată (Nano Banana 3, nuanțe bleumarin)
