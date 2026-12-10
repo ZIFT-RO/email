@@ -13,3 +13,4 @@ Nu modifica numele fișierelor: link-urile din e-mailurile trimise depind de ele
 - `img/garantie_3ani.png` – sigiliu „Garanție scrisă 3 ani”, fundal transparent
 - `img/clienti_logo.png` – bandă logo-uri clienți (doar pentru afișare, cu mențiune în e-mail), fundal transparent
 - `img/beton_drona_hero.jpg` – imagine de deschidere: placă văzută din dronă, jumătate beton proaspăt / jumătate pardoseală finisată cu rosturi tăiate (Nano Banana 3)
+- `img/buton_oferta.png` – buton „Cere ofertă detaliată” ca imagine (nu se inversează în modul întunecat din Gmail)
