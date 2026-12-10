@@ -14,3 +14,5 @@ Nu modifica numele fișierelor: link-urile din e-mailurile trimise depind de ele
 - `img/clienti_logo.png` – bandă logo-uri clienți (doar pentru afișare, cu mențiune în e-mail), fundal transparent
 - `img/beton_drona_hero.jpg` – imagine de deschidere: placă văzută din dronă, jumătate beton proaspăt / jumătate pardoseală finisată cu rosturi tăiate (Nano Banana 3)
 - `img/buton_oferta.png` – buton „Cere ofertă detaliată” ca imagine (nu se inversează în modul întunecat din Gmail)
+- `img/card_*.png` – mostrele pe fundal transparent (merg pe orice fundal, inclusiv modul întunecat din Gmail)
+- `img/beton_drona_hero_v2.jpg` – imaginea de deschidere fără margini estompate
