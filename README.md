@@ -17,3 +17,4 @@ Nu modifica numele fișierelor: link-urile din e-mailurile trimise depind de ele
 - `img/card_*.png` – mostrele pe fundal transparent (merg pe orice fundal, inclusiv modul întunecat din Gmail)
 - `img/beton_drona_hero_v2.jpg` – imaginea de deschidere fără margini estompate
 - `img/zift_logo_alb_tile.png`, `img/clienti_logo_tile.png` – logo și bandă clienți cu fundal bleumarin inclus (rămân vizibile când Gmail pe iPhone inversează culorile)
+- `img/buton_oferta_v2.png` – buton cu contur bleumarin (vizibil și pe fundal deschis)
