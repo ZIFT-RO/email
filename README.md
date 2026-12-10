@@ -8,3 +8,4 @@ Nu modifica numele fișierelor: link-urile din e-mailurile trimise depind de ele
 - `img/pardoseala_epoxidica.jpg` – randare pardoseală epoxidică (Nano Banana 3, stil identic cu randările de pe zift.ro)
 - `img/pardoseala_periata.jpg` – randare pardoseală periată (realistă, Nano Banana 3)
 - `img/rampa.jpg` – randare rampă antiderapantă (realistă, Nano Banana 3)
+- `img/pardoseala_elicopterizata.jpg` – randare pardoseală elicopterizată (realistă, Nano Banana 3)
