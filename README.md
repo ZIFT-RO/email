@@ -18,3 +18,4 @@ Nu modifica numele fișierelor: link-urile din e-mailurile trimise depind de ele
 - `img/beton_drona_hero_v2.jpg` – imaginea de deschidere fără margini estompate
 - `img/zift_logo_alb_tile.png`, `img/clienti_logo_tile.png` – logo și bandă clienți cu fundal bleumarin inclus (rămân vizibile când Gmail pe iPhone inversează culorile)
 - `img/buton_oferta_v2.png` – buton cu contur bleumarin (vizibil și pe fundal deschis)
+- `img/beton_drona_card.jpg` – imaginea de deschidere încadrată (colțuri rotunjite, vignetă spre bleumarin)
