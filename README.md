@@ -9,3 +9,6 @@ Nu modifica numele fișierelor: link-urile din e-mailurile trimise depind de ele
 - `img/rampa.jpg` – randare rampă antiderapantă (realistă, Nano Banana 3)
 - `img/pardoseala_elicopterizata.jpg` – randare pardoseală elicopterizată (realistă, Nano Banana 3)
 - `img/hala_hero.jpg` – imagine mare de deschidere: hală goală cu pardoseală elicopterizată (Nano Banana 3, nuanțe bleumarin)
+- `img/card_elicopterizata.jpg`, `img/card_periata.jpg`, `img/card_rampa.jpg` – mostre „plutitoare” pe fundal uniform #0a1018 (carduri sisteme, stil dark)
+- `img/garantie_3ani.png` – sigiliu „Garanție scrisă 3 ani”, fundal transparent
+- `img/clienti_logo.png` – bandă logo-uri clienți (doar pentru afișare, cu mențiune în e-mail), fundal transparent
