@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;background:#F3EEE3;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px}
+canvas{display:block}
+.ov{position:absolute;left:0;width:1080px;text-align:center;font-family:Inter;color:#1B2A41;pointer-events:none}
+#band{top:0;height:720px;background:linear-gradient(to bottom, rgba(245,222,192,0.92) 0%, rgba(245,222,192,0.75) 45%, rgba(245,222,192,0) 100%);opacity:0}
+#formula{top:300px;font-size:104px;font-weight:800;letter-spacing:2px}
+#formula small{display:block;font-size:40px;font-weight:600;letter-spacing:8px;color:#3E4A5E;margin-bottom:14px}
+#year{top:330px;font-size:44px;font-weight:600;letter-spacing:10px;color:#3E4A5E}
+#year b{display:block;font-size:150px;font-weight:800;letter-spacing:0;color:#1B2A41;line-height:1.05}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="wrap">
+  <div id="band" class="ov"></div>
+  <div id="formula" class="ov"><small>COST REAL</small>PREȚ ÷ ANI</div>
+  <div id="year" class="ov">ANUL<b>1</b></div>
+</div>
+<script type="module" src="./anim.js"></script>
+</body></html>
