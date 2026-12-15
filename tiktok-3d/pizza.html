@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:local('Inter')}
+html,body{margin:0;padding:0;background:#F3EEE3;overflow:hidden}
+#wrap{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{display:block}
+.ov{position:absolute;left:0;width:1080px;text-align:center;font-family:Inter;color:#1B2A41;pointer-events:none;opacity:0}
+#band{top:0;height:760px;background:linear-gradient(to bottom, rgba(245,222,192,0.94) 0%, rgba(245,222,192,0.78) 45%, rgba(245,222,192,0) 100%)}
+#band.dark{background:linear-gradient(to bottom, rgba(20,24,32,0.85) 0%, rgba(20,24,32,0.6) 45%, rgba(20,24,32,0) 100%)}
+#cap,#yr,#cnt{top:290px;font-size:112px;font-weight:800;letter-spacing:1px;line-height:1.02}
+#cap small,#yr small,#cnt small{display:block;font-size:42px;font-weight:600;letter-spacing:6px;color:#3E4A5E;margin-top:22px}
+#yr{font-size:170px}
+.darkt{color:#F3EEE3 !important}.darkt small{color:#C9CED8 !important}
+#timer{top:300px;font-size:150px;font-weight:800;font-variant-numeric:tabular-nums}
+#badge{top:620px;left:290px;width:500px;height:500px;border-radius:50%;background:#1B2A41;border:18px solid #E8892B;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F3EEE3;font-size:58px;font-weight:800;line-height:1.05;box-shadow:0 30px 60px rgba(0,0,0,0.35)}
+#badge span{font-size:110px;color:#E8892B;line-height:1}
+#end{top:340px}
+#end img{width:620px}
+#end2{top:560px;font-size:52px;font-weight:700;letter-spacing:8px;color:#1B2A41}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="wrap">
+  <div id="band" class="ov" style="opacity:0"></div>
+  <div id="cap" class="ov"></div>
+  <div id="yr" class="ov"></div>
+  <div id="cnt" class="ov"></div>
+  <div id="timer" class="ov"></div>
+  <div id="badge" class="ov"><span>♛</span>REGELE<br>ÎNTÂRZIERILOR</div>
+  <div id="end" class="ov"><img src="zift_logo_bleumarin.png"></div>
+  <div id="end2" class="ov">MINIM 3 ANI GARANȚIE</div>
+  <div id="fade"></div>
+</div>
+<script type="module" src="./pizza.js"></script>
+</body></html>
