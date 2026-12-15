@@ -52,9 +52,10 @@ const mSide = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.95, co
 
 function textTex(text, bg, fg, wpx, hpx, size, weight = 800) {
   const c = document.createElement('canvas'); c.width = wpx; c.height = hpx; const g = c.getContext('2d');
-  g.fillStyle = bg; g.fillRect(0, 0, wpx, hpx); g.fillStyle = fg; g.font = `${weight} ${size}px Inter`;
+  const draw = () => { g.fillStyle = bg; g.fillRect(0, 0, wpx, hpx); g.fillStyle = fg; g.font = `${weight} ${size}px Inter`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, wpx / 2, hpx / 2 + size * 0.04);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  };  draw();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; (window.TEXTS = window.TEXTS || []).push(() => { draw(); t.needsUpdate = true; }); return t;
 }
 function sign(text, w, h, bg, fg, frame = NAVY) {
   const g = new THREE.Group();
@@ -393,9 +394,9 @@ window.renderAt = function (t) {
   cars.forEach((c, i) => { const d = carData[i]; c.position.copy(d.p0).addScaledVector(d.dir, ((t * d.sp + i * 7) % 60) - 30); });
   crowd.forEach((p, i) => { const d = crowdData[i]; if (d.still) walkPose(p, 0); else { const s = (t % 30) * d.sp; p.position.set(d.x0 + Math.sin(d.h) * s, 0, d.z0 + Math.cos(d.h) * s); p.rotation.y = d.h; walkPose(p, t * 8 * d.sp + d.ph); }
     p.visible = !(t >= T.bro && t < T.grow && p.position.z < 0) && Math.abs(p.position.x) < 13 && Math.abs(p.position.z) < 13 && !(Math.abs(p.position.x - PIZ.x) < 4 && p.position.z < -5) && !(p.position.x > -1 && p.position.x < 3 && p.position.z > -8); });
-  const era80 = !(t >= T.bro && t < T.idea + 1.2);
-  bigClock.visible = clockPole.visible = era80 || (t >= T.idea + 0.5);
-  sign30.visible = era80 || t >= T.idea + 0.8;
+  const era80 = !(t >= T.bro && t < T.idea + 2.5);
+  bigClock.visible = clockPole.visible = era80 || (t >= T.idea + 2.5);
+  sign30.visible = era80 || t >= T.idea + 2.8;
   pins.forEach(p => p.scale.setScalar(0.0001));
   ['cap', 'yr', 'cnt', 'timer', 'badge', 'end', 'end2'].forEach(id => setTxt($(id), 0));
   $('band').style.opacity = 0;
@@ -408,8 +409,8 @@ window.renderAt = function (t) {
     bigClock.scale.setScalar(S0(1)); sign30.scale.setScalar(1);
     sc.visible = t > 1.3; placeScooter(sc, Math.max(0, t - 1.3) * 1.25, RT);
     const sp = sc.position.clone().add(V3(0, 0.8, 0));
-    if (t < 3.4) { const a = eio(seg(t, 1.3, 2.0)); const p0 = V3(1.4, 3.2, -1.6), p1 = V3(6.8, 1.9, 1.5);
-      const tg = V3(0, 3.3, -11).lerp(sp, a); cam(p0.clone().lerp(p1, eio(seg(t, 1.3, 3.4))), tg, lerp(42, 46, a)); }
+    if (t < 3.4) { const a = eio(seg(t, 1.3, 2.0)); const p0 = V3(1.4, 2.6, -0.4), p1 = V3(6.8, 1.9, 1.5);
+      const tg = V3(0, 4.9, -11).lerp(sp, a); cam(p0.clone().lerp(p1, eio(seg(t, 1.3, 3.4))), tg, lerp(42, 46, a)); }
     else { const u = eio(seg(t, 3.4, 5.4)); const p = V3(6.8, 1.9, 1.5).lerp(V3(44, 54, 58), u); const tg = sp.clone().lerp(V3(0, 0, 0), u); cam(p, tg, lerp(46, 40, u)); }
     // teaser: pins flood the city then collapse
     pins.forEach((p, i) => { const a = pop(t, 4.6 + pinOrder[i] * 1.2, 0.3); const dn = seg(t, 6.75 + pinOrder[i] * 0.4, 7.1 + pinOrder[i] * 0.4); p.scale.setScalar(S0(a * (1 - dn) * 1.25)); });
@@ -440,8 +441,8 @@ window.renderAt = function (t) {
     bigClock.scale.setScalar(S0(pop(lt, 2.5, 0.5))); sign30.scale.setScalar(S0(pop(lt, 2.9, 0.5)));
     setClock(bigClock, 30 * seg(lt, 3.0, D) * 1.0);
     sc.visible = lt > 5.3; placeScooter(sc, (lt - 5.3) * 1.0, RT);
-    if (lt < 5.3) camLerp([[0, V3(0.8, 2.0, PIZ.z + 8.5), V3(0.2, 3.2, PIZ.z), 40], [5.3, V3(0.6, 2.6, PIZ.z + 9.5), V3(0.2, 3.4, PIZ.z), 44]], lt);
-    else { const sp = sc.position.clone().add(V3(0, 0.8, 0)); const a = eio(seg(lt, 5.3, 6.0)); cam(V3(0.6, 2.6, PIZ.z + 9.5).lerp(V3(7.0, 2.2, 3.0), eio(seg(lt, 5.3, D))), V3(0.2, 3.4, PIZ.z).lerp(sp, a), lerp(44, 46, a)); }
+    if (lt < 5.3) camLerp([[0, V3(0.8, 1.8, PIZ.z + 10.5), V3(0.2, 4.4, PIZ.z), 40], [5.3, V3(0.6, 2.2, PIZ.z + 11.5), V3(0.2, 4.6, PIZ.z), 44]], lt);
+    else { const sp = sc.position.clone().add(V3(0, 0.8, 0)); const a = eio(seg(lt, 5.3, 6.0)); cam(V3(0.6, 2.2, PIZ.z + 11.5).lerp(V3(7.0, 2.2, 3.0), eio(seg(lt, 5.3, D))), V3(0.2, 4.6, PIZ.z).lerp(sp, a), lerp(44, 46, a)); }
     const c1 = eout(seg(lt, 2.5, 2.9)) * (1 - seg(lt, D - 0.4, D)); setTxt($('cap'), c1, (1 - c1) * 30); $('cap').innerHTML = '30 DE MINUTE<small>SAU E GRATIS</small>';
     $('band').style.opacity = c1; tgt = V3(1, 1, -4);
   } else if (t < T.clock) { // ---------- GROWTH ----------
@@ -472,7 +473,7 @@ window.renderAt = function (t) {
     sc.visible = true; placeScooter(sc, lerp(4.0, 6.0, seg(lt, 0, 2.4)), RT);
     xcar.visible = true; const cu = eout(seg(lt, 0.4, 2.1)); xcar.position.set(RD + 0.8, 0, lerp(RD + 30, RD + 2.7, cu)); xcar.rotation.y = Math.PI / 2;
     xcar.rotation.x = -0.05 * Math.sin(Math.PI * seg(lt, 1.6, 2.2));
-    camLerp([[0, V3(RD - 13, 1.5, RD - 1.3), V3(RD + 1, 1.0, RD + 0.4), 44], [2.2, V3(RD - 7, 1.3, RD - 1.3), V3(RD + 1, 1.0, RD + 0.8), 40], [D, V3(RD - 6.5, 1.5, RD - 1.3), V3(RD + 1, 2.2, RD + 1.0), 38]], lt);
+    camLerp([[0, V3(RD - 13, 1.5, RD - 1.3), V3(RD - 1, 1.0, RD + 0.4), 50], [2.2, V3(RD - 8, 1.4, RD - 1.3), V3(RD + 1, 1.0, RD + 0.8), 48], [D, V3(RD - 6.5, 1.5, RD - 1.3), V3(RD + 1, 2.2, RD + 1.0), 38]], lt);
     const y1 = eout(seg(lt, 1.6, 2.0)) * (1 - seg(lt, D - 0.3, D)); setTxt($('yr'), y1, (1 - y1) * 20); $('yr').innerHTML = '1988<small>20 DE MORȚI ÎN ACCIDENTE</small>';
     $('band').style.opacity = y1; $('band').classList.add('dark'); tgt = V3(RD, 1, RD);
   } else if (t < T.brk) { // ---------- 1993 ----------
@@ -493,7 +494,7 @@ window.renderAt = function (t) {
     rampSc.visible = true; rampHold.position.set(RAMP.x + 0.1, RS + 0.12 + 0.45 * Math.tan(RA), RAMP.z + 0.45); rampHold.rotation.set(0, Math.PI, 0); rampSc.rotation.set(0.42, 0, 0.12); rampSc.position.set(0, 0.0, 0);
     pizzaFly.visible = true; pizzaFly.position.set(RAMP.x - 0.2, RS + 1.9, RAMP.z - 1.2); pizzaFly.rotation.set(0.5, 0.3, 0.4);
     camLerp([[0, V3(RAMP.x + 6.5, RS + 2.4, RAMP.z + 3.2), V3(RAMP.x, RS + 0.7, RAMP.z), 38], [3.8, V3(RAMP.x + 5.2, RS + 2.8, RAMP.z + 2.4), V3(RAMP.x, RS + 0.4, RAMP.z - 0.2), 36], [D, V3(RAMP.x + 0.1, RS + 1.1, RAMP.z - 0.1), V3(RAMP.x, RS - 0.5, RAMP.z - 0.15), 30]], lt);
-    fade = seg(lt, D - 1.0, D);
+    fade = eout(seg(lt, D - 2.0, D - 1.0));
     tgt = V3(RAMP.x, 0, RAMP.z);
   } else { // ---------- HALL + END ----------
     const lt = t - T.hall, D = T.end - T.hall;
@@ -521,4 +522,4 @@ window.renderAt = function (t) {
   canvas.style.filter = filter; fadeEl.style.opacity = fade;
   compP.render();
 };
-document.fonts.ready.then(() => { const w = () => window.ENV_READY ? (window.renderAt(0.001), window.READY = true) : setTimeout(w, 50); w(); });
+document.fonts.load('800 100px Inter').catch(() => {}).then(() => (window.TEXTS || []).forEach(f => f())).then(() => document.fonts.ready).then(() => { const w = () => window.ENV_READY ? (window.renderAt(0.001), window.READY = true) : setTimeout(w, 50); w(); });
