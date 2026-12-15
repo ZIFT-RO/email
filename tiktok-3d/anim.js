@@ -354,9 +354,9 @@ const camKeys = [ // t, pos, target, fov
   [3.3, V3(8.6, 3.3, -0.6), V3(0.8, 1.5, -10.2), 32],
   [4.6, V3(6.8, 2.7, -1.2), V3(2.6, 1.0, -5.6), 27],
   [5.35, V3(5.8, 2.7, 0.2), V3(2.2, 1.0, -4.0), 27],
-  [6.45, V3(0, 7.5, -7.5), V3(0, 1.4, 10), 46],
-  [11.1, V3(0, 7.1, -6.3), V3(0, 1.4, 10), 45],
-  [12.6, V3(-2.0, 12.5, -12.0), V3(0, 4.2, 6.5), 48],
+  [6.45, V3(0, 7.5, -7.5), V3(0, 1.4, 10), 54],
+  [11.1, V3(0, 7.1, -6.3), V3(0, 1.4, 10), 59],
+  [12.6, V3(-2.0, 12.5, -12.0), V3(0, 4.2, 6.5), 52],
   [14.3, V3(30, 19, 34), V3(0, 5.0, 4.0), 32],
   [19, V3(27, 17.5, 35), V3(0, 5.2, 4.0), 31]
 ];
@@ -385,7 +385,8 @@ window.renderAt = function (t) {
     const dc = Math.hypot(p.position.x - pcam.position.x, p.position.z - pcam.position.z);
     const dr = Math.hypot(p.position.x - rich.position.x, p.position.z - rich.position.z);
     const homesT = t > 5.6 && t < 13.6 && p.position.z > -1.5 && Math.abs(p.position.x) < 9;
-    p.visible = dc > 6 && !homesT && !(t > 3.2 && t < 5.8 && dr < 4.5) && Math.abs(p.position.x) < 15 && Math.abs(p.position.z) < 15 && !(p.position.z > 4 && p.position.z < 13 && Math.abs(p.position.x) < 6); });
+    const foreT = t > 11.5 && t < 13.05 && p.position.z > -4 && Math.abs(p.position.x) < 9; // passers-by in front of the camera
+    p.visible = dc > 6 && !homesT && !foreT && !(t > 3.2 && t < 5.8 && dr < 4.5) && Math.abs(p.position.x) < 15 && Math.abs(p.position.z) < 15 && !(p.position.z > 4 && p.position.z < 13 && Math.abs(p.position.x) < 6); });
 
   plaza.children.forEach(o => { if (o.userData.isLamp) o.visible = !(t > 5.3 && t < 13.5); });
   // shop customers
